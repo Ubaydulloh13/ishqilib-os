@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Sayti</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1><i class="fas fa-book-quran"></i> Quran Kitobi</h1>
+            <div class="header-actions">
+                <a href="book.html" class="book-page-btn"><i class="fas fa-book-open"></i> Kitob</a>
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="uz" title="Oʻzbekcha">
+                        <span class="flag">🇺🇿</span> O'z
+                    </button>
+                    <button class="lang-btn" data-lang="ru" title="Русский">
+                        <span class="flag">🇷🇺</span> Ру
+                    </button>
+                    <button class="lang-btn" data-lang="en" title="English">
+                        <span class="flag">🇬🇧</span> En
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search" placeholder="Sura nomini qidiring..." class="search-input">
+        </div>
+    </header>
+
+    <div class="container">
+        <aside id="surah-list"></aside>
+        <main id="surah-content">
+            <h2 id="surah-title">Sura tanlang</h2>
+            <div id="ayahs"></div>
+        </main>
+    </div>
+
+    <script src="Aka.js"></script>
+</body>
+</html>

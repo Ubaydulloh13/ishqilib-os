@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Kitobi | Kitob sahifasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="book.css">
+</head>
+<body>
+    <header class="book-header">
+        <div class="book-header-inner">
+            <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Asosiy sahifa</a>
+            <div class="book-header-right">
+                <span class="mini-title"><i class="fas fa-book-quran"></i> Qur'on kitobi</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="book-page">
+        <section class="book-intro" id="bookIntro">
+            <div class="closed-book">
+                <div class="cover-front">
+                    <div class="cover-pattern"></div>
+                    <i class="fas fa-book-quran"></i>
+                    <h1>Qur'on Kitobi</h1>
+                    <p>Muqaddas kitob ko‘rinishida o‘qish</p>
+                </div>
+                <div class="book-shadow"></div>
+            </div>
+            <button id="openBookBtn" class="open-book-btn">Ochish</button>
+        </section>
+
+        <section class="reader hidden" id="readerSection">
+            <aside class="surah-sidebar">
+                <h2>Barcha suralar</h2>
+                <input type="text" id="bookSearch" placeholder="Sura qidiring...">
+                <div id="bookSurahList" class="book-surah-list"></div>
+            </aside>
+
+            <section class="reader-area">
+                <div class="reader-topbar">
+                    <button class="nav-arrow" id="prevBtn" aria-label="Oldingi sura">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="page-status">
+                        <span id="pageIndicator">1 / 114</span>
+                    </div>
+                    <button class="nav-arrow" id="nextBtn" aria-label="Keyingi sura">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="book-open-view">
+                    <div class="page left-page">
+                        <div class="page-decor"></div>
+                        <div id="leftPageContent" class="page-content"></div>
+                    </div>
+                    <div class="page right-page">
+                        <div class="page-decor"></div>
+                        <div id="rightPageContent" class="page-content"></div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="book.js"></script>
+</body>
+</html>

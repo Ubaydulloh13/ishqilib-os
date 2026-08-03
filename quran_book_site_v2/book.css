@@ -1,0 +1,69 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#0f4c81;
+  --secondary:#1d3557;
+  --gold:#d4af37;
+  --cream:#f8f1df;
+  --paper:#fffaf0;
+  --text:#243447;
+  --shadow:0 12px 30px rgba(0,0,0,.14);
+}
+body{
+  font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+  color:var(--text);
+  background:radial-gradient(circle at top,#eef4ff,#c8d8ef 45%,#b5c7de 100%);
+  min-height:100vh;
+}
+.book-header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:var(--shadow)}
+.book-header-inner{max-width:1450px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.back-home,.mini-title{color:#fff;text-decoration:none;font-weight:700}
+.back-home{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.08)}
+.book-page{max-width:1450px;margin:0 auto;padding:28px 20px 40px}
+.book-intro{min-height:calc(100vh - 160px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.closed-book{position:relative;perspective:1000px}
+.cover-front{width:320px;height:430px;border-radius:18px;background:linear-gradient(160deg,#114b7b,#173a5e 60%,#0c2740);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 24px 60px rgba(0,0,0,.28);border:3px solid rgba(212,175,55,.4);position:relative;overflow:hidden}
+.cover-front i{font-size:64px;color:var(--gold);z-index:1}
+.cover-front h1{font-size:34px;z-index:1}
+.cover-front p{z-index:1;opacity:.92}
+.cover-pattern{position:absolute;inset:18px;border:2px solid rgba(212,175,55,.45);border-radius:14px}
+.book-shadow{width:280px;height:26px;background:rgba(0,0,0,.25);filter:blur(12px);margin:18px auto 0;border-radius:50%}
+.open-book-btn{border:none;background:linear-gradient(135deg,#d4af37,#b88916);color:#fff;font-size:20px;font-weight:800;padding:16px 34px;border-radius:14px;cursor:pointer;box-shadow:0 12px 24px rgba(184,137,22,.3)}
+.reader{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.hidden{display:none}
+.surah-sidebar{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:18px;padding:20px;box-shadow:var(--shadow);position:sticky;top:95px;max-height:calc(100vh - 120px);overflow:auto}
+.surah-sidebar h2{margin-bottom:14px;color:var(--primary)}
+#bookSearch{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #ccd8ea;font-size:15px;margin-bottom:14px}
+.book-surah-list{display:flex;flex-direction:column;gap:10px}
+.surah-item{padding:12px 14px;border-radius:12px;background:#edf3fb;cursor:pointer;transition:.25s;border-left:4px solid transparent}
+.surah-item:hover,.surah-item.active{background:linear-gradient(135deg,#1e5d92,#2c7ec2);color:#fff;border-left-color:var(--gold);transform:translateX(3px)}
+.surah-item small{display:block;opacity:.8;margin-top:4px}
+.reader-area{display:flex;flex-direction:column;gap:18px}
+.reader-topbar{display:flex;justify-content:center;align-items:center;gap:18px}
+.nav-arrow{width:54px;height:54px;border:none;border-radius:50%;background:linear-gradient(135deg,#1e5d92,#2c7ec2);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 18px rgba(30,93,146,.25)}
+.nav-arrow:disabled{opacity:.45;cursor:not-allowed}
+.page-status{padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.85);font-weight:700;box-shadow:var(--shadow)}
+.book-open-view{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#8b6b3f;padding:18px;border-radius:24px;box-shadow:0 24px 50px rgba(0,0,0,.22);perspective:2200px;transform-style:preserve-3d;position:relative;overflow:hidden}
+.page{min-height:72vh;background:var(--paper);position:relative;box-shadow:inset 0 0 30px rgba(0,0,0,.06);padding:36px 28px;overflow:auto;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .72s cubic-bezier(.2,.7,.15,1), box-shadow .72s ease, filter .72s ease;will-change:transform;z-index:1}
+.left-page{border-radius:18px 0 0 18px;border-right:3px solid #d6c2a0;transform-origin:right center}
+.right-page{border-radius:0 18px 18px 0;transform-origin:left center}
+.page-decor{position:absolute;inset:14px;border:1px solid rgba(212,175,55,.45);border-radius:12px;pointer-events:none}
+.page-content{position:relative;z-index:1;height:100%}
+.page-title{text-align:center;color:var(--primary);font-size:28px;margin-bottom:8px}
+.page-subtitle{text-align:center;color:#7a5c2b;font-weight:700;margin-bottom:18px}
+.page-ayah{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed rgba(0,0,0,.12)}
+.page-ayah-number{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1e5d92,#2c7ec2);color:#fff;font-size:13px;font-weight:700;margin-left:8px}
+.page-ayah-ar{font-size:30px;line-height:2;text-align:right;direction:rtl;margin-bottom:10px}
+.page-ayah-tr{font-size:15px;line-height:1.8;background:#eef4fb;padding:10px 12px;border-radius:10px;border-left:4px solid #2c7ec2}
+.end-note{text-align:center;color:#7a5c2b;padding-top:20px;font-weight:700}
+.loading-state,.error-state{text-align:center;padding:40px 20px;font-weight:700}
+.page::after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;opacity:0;transition:opacity .4s ease;background:linear-gradient(to right, rgba(0,0,0,.18), rgba(0,0,0,0));}
+.left-page::after{right:0;transform:scaleX(-1)}
+.right-page::after{left:0}
+.page-lift{box-shadow:0 22px 40px rgba(0,0,0,.2), inset 0 0 30px rgba(0,0,0,.05);filter:brightness(1.01)}
+.turn-next{z-index:5;transform:rotateY(-165deg);box-shadow:-18px 24px 45px rgba(0,0,0,.25)}
+.turn-prev{z-index:5;transform:rotateY(165deg);box-shadow:18px 24px 45px rgba(0,0,0,.25)}
+.turn-next::after,.turn-prev::after{opacity:1}
+.page-under-shadow-left,.page-under-shadow-right{filter:brightness(.93)}
+.book-open-view.is-turning::before{content:"";position:absolute;inset:18px;border-radius:16px;pointer-events:none;background:linear-gradient(90deg, rgba(0,0,0,.06), transparent 15%, transparent 85%, rgba(0,0,0,.06));z-index:2}
+@media (max-width:1100px){.reader{grid-template-columns:1fr}.surah-sidebar{position:static;max-height:none}.book-open-view{grid-template-columns:1fr}.left-page,.right-page{border-radius:18px}.left-page{border-right:none;border-bottom:3px solid #d6c2a0}.page{min-height:auto}.turn-next,.turn-prev{transform:none}}
+@media (max-width:640px){.cover-front{width:280px;height:390px}.cover-front h1{font-size:28px}.page{padding:28px 18px}.page-ayah-ar{font-size:24px}}
